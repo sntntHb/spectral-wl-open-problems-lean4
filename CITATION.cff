@@ -6,6 +6,7 @@ authors:
   - alias: "sntntHb"
 version: "1.0.0"
 date-released: "2026-12-01"
+doi: "10.5281/zenodo.24710539"
 repository-code: "https://github.com/sntntHb/spectral-wl-open-problems-lean4"
 license: "MIT"
 keywords:

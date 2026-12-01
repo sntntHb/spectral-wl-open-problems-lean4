@@ -1,6 +1,10 @@
 # Complete Resolution of All Three Open Problems on Spectral Moment Invariants, Laplacian Positional Encodings, and SRG Cospectral Fibers (`FORM-20993`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24710539.svg)](https://doi.org/10.5281/zenodo.24710539)
 [![Unsolved Science PR #3358](https://img.shields.io/badge/unsolved--science-PR%20%233358-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3358)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24710539](https://doi.org/10.5281/zenodo.24710539) ([Record 24710539](https://zenodo.org/records/24710539))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24710538](https://doi.org/10.5281/zenodo.24710538)
 
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving all three Open Problems posed in Section 8 (p. 26) of Murat Ozcek (2026), *"Spectral Moment Invariants and the Weisfeiler–Leman Hierarchy: Separating Power, a Fundamental Limitation, and Three Open Problems"* (*PMTCS*, Vol. 6, No. 1, pp. 22–26, DOI [`10.54216/PMTCS.060103`](https://doi.org/10.54216/PMTCS.060103); **`FORM-20993`**).
 
