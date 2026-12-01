@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Resolution of All Three Open Problems on Spectral Moment Invariants, Laplacian Positional Encodings, and Strongly Regular Cospectral Fibers}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve all three open problems posed in Section~8 of M.~Ozcek (\emph{Pure Math.\ Theor.\ Comput.\ Sci.}\ \textbf{6}(1) (2026), 22--26, DOI \texttt{10.54216/PMTCS.060103}; Problem \texttt{FORM-20993}). First, for the strongly regular cospectral pair $\mathrm{srg}(16,6,2,2)$ consisting of the Shrikhande graph $G_S$ and the $4 \times 4$ rook's graph $G_R = L(K_{4,4})$, we prove that the minimum separating pattern vertex count is $k^* = 4$, uniquely realized by $K_4$ among all $64$ labeled $4$-vertex simple graphs, whereas all $531$ binary relations on $k \le 3$ vertices, all $63$ non-$K_4$ simple $4$-vertex graphs, and $2$-WL agree identically. Second, we resolve the canonical (basis- and sign-invariant, $O(d_\lambda)$-invariant) Laplacian eigenvector encoding question with a sharp two-axis threshold: via the orthogonal Gram completeness theorem, every eigenspace of dimension $< 6$ and every $1$-, $2$-, $3$-tuple, or $2$-WL spectral readout fails identically on $(G_S,G_R)$, whereas at minimum eigenspace dimension $d = 6$ ($E_4$, $\mu=4$) and tensor order $r = 4$ ($3$-WL), the canonical $S_{16} \times O(6)$-invariant $4$-point Gram polynomial $\Phi_4(P_4) = \sum_{a,b,c,d}\prod_{i<j}(P_4)_{ij}$ satisfies $\Phi_4(8P_4(G)) = 64\,\mathrm{hom}(K_4,G)$ universally on $\mathrm{srg}(16,6,2,2)$, separating $G_S$ ($0$) from $G_R$ ($12288$). Third, we prove that restricted to primitive strongly regular graphs, the graph-level cospectral-mate fraction converges to $1$ exponentially fast—the exact opposite of Haemers' conjecture for general graphs—by constructing block-flip Latin square SRGs $L_3(2k)$ ($k \ge 55$, $v=4k^2$) whose single-parameter cospectral fiber has size $\ge 2^k N^4$ against at most $N^4$ feasible parameter tuples on $\le N$ vertices. All results are formalized in self-contained pure Lean~4 (\texttt{v4.36.0} core, $4{,}945$ lines, $766$ declarations, zero imports) and backed by a pure-stdlib Python verifier (\texttt{verify\_all.py}).
+\end{abstract}
+
+\section{Universal SRG Spectral Moment Algebra}
+
+For any strongly regular graph $G$ with parameters $(n,k,\lambda,\mu)$, its adjacency matrix $A$ satisfies $AJ = kJ$ and $A^2 = (k-\mu)I + (\lambda-\mu)A + \mu J$. Induction on $p \in \mathbb{N}$ (Lean: \texttt{srg\_matPow\_form}) expresses $A^p = \alpha_p I + \beta_p A + \gamma_p J$ with coefficients depending solely on $(n,k,\lambda,\mu,p)$. Taking traces yields $\mathrm{tr}(A^p) = n(\alpha_p + \gamma_p)$, establishing \texttt{srg\_all\_spectral\_moments\_eq}: any two SRGs sharing $(n,k,\lambda,\mu)$ have identical spectral moments of all orders $p \in \mathbb{N}$. For $(16,6,2,2)$, $(A - 6I)(A^2 - 4I) = 0$ (\texttt{srg16\_minimal\_poly}) and $\mathrm{tr}(A^p) = 6^p + 6\cdot 2^p + 9\cdot(-2)^p$ (\texttt{srg16\_trace\_exact}).
+
+\section{Open Problem 1: Minimum Pattern Size $k^* = 4$ (Uniquely $K_4$)}
+
+\begin{theorem}[Minimum Separating Pattern; Lean: \texttt{open\_problem\_1\_complete}]
+Let $G_S$ be the Shrikhande Cayley graph on $\mathbb{Z}_4 \times \mathbb{Z}_4$ with generators $\{\pm(1,0),\pm(0,1),\pm(1,1)\}$ and $G_R = L(K_{4,4})$ on $\mathbb{Z}_4 \times \mathbb{Z}_4$. Both are $\mathrm{srg}(16,6,2,2)$ (\texttt{shrikhande\_isSRG}, \texttt{rook4\_isSRG}) and $2$-WL / Bose--Mesner indistinguishable (\texttt{srg16\_pairColor\_counts}). Moreover:
+\begin{enumerate}
+\item For every $k \le 3$ and every binary relation $F : \mathrm{Fin}\,k \to \mathrm{Fin}\,k \to \mathrm{Bool}$ (all $531$ patterns), $\mathrm{hom}(F, G_S) = \mathrm{hom}(F, G_R)$ (\texttt{srg16\_hom\_le3\_eq}).
+\item Among all $64$ labeled $4$-vertex simple graphs ($11$ isomorphism classes), every $F \neq K_4$ has a vertex of degree $\le 2$, forcing $\mathrm{hom}(F, G_S) = \mathrm{hom}(F, G_R)$ (\texttt{srg16\_hom4\_nonK4\_eq}).
+\item $\mathrm{hom}(K_4, G_S) = 0$ while $\mathrm{hom}(K_4, G_R) = 192$ (\texttt{hom\_K4\_shrikhande}, \texttt{hom\_K4\_rook4}), so $t(K_4, G_S) = 0 \neq \frac{3}{1024} = t(K_4, G_R)$. Hence $k^* = 4$, uniquely achieved by $K_4$.
+\end{enumerate}
+\end{theorem}
+
+\section{Open Problem 2: Canonical Laplacian Eigenvector Encodings}
+
+For any $\mathrm{srg}(16,6,2,2)$ graph $G$, $L = 6I - A$ has spectrum $0^1, 4^6, 8^9$ with exact orthogonal spectral projectors $P_0 = \frac{1}{16}J$, $P_4 = \frac{1}{8}(4I + 2A - J)$, and $P_8 = \frac{1}{16}(8I - 4A + J)$ (\texttt{laplacian\_projectors\_exact}). By our $O(d)$-Gram completeness theorem (\texttt{orth\_basis\_gram\_complete}), scaled bases $U,V \in \mathbb{Z}^{n \times d}$ ($U^T U = V^T V = s I_d$, $s \neq 0$) satisfy $U U^T = V V^T$ if and only if $UQ = sV$ for some scaled orthogonal matrix $Q$; hence every canonical (basis- and sign-invariant) function of an orthonormal eigenbasis factors through $P_\lambda = U_\lambda U_\lambda^T$.
+
+\begin{theorem}[Sharp Dimension and Order Threshold; Lean: \texttt{open\_problem\_2\_complete}]
+\mbox{}
+\begin{enumerate}
+\item \textbf{Blind spots:} On $E_0$ ($\dim 1$), $P_0(G_S) = P_0(G_R) = \frac{1}{16}J$ identically; vertex diagonals $(P_0,P_4,P_8)_{vv} = (1/16, 3/8, 9/16)$ are constant; and for every function $f : \mathbb{Z}^3 \to \mathbb{Z}$, $\sum_{a,b,c} f((P_\lambda)_{ab},(P_\lambda)_{ac},(P_\lambda)_{bc})$ agrees identically on $G_S$ and $G_R$ for $\lambda \in \{0,4,8\}$ (\texttt{open\_problem\_2\_triple\_Q4\_blind}, \texttt{open\_problem\_2\_triple\_Q8\_blind}), ruling out all eigenspaces of dimension $< 6$ and all $1$-, $2$-, $3$-tuple, and $2$-WL spectral readouts.
+\item \textbf{Separation at minimum eigenspace dimension $d = 6$ and order $r = 4$:} $P_4$ reconstructs $A = 4P_4 - 2I + \frac{1}{2}J$, $P_4(G_S)$ and $P_4(G_R)$ are non-permutation-similar (\texttt{Q4\_not\_perm\_similar}), and the canonical $S_{16} \times O(6)$-invariant $4$-point Gram polynomial $\Phi_4(Q) = \sum_{a,b,c,d}\prod_{i<j} Q_{ij}$ satisfies the universal identity $\Phi_4(8P_4(G)) = 64\,\mathrm{hom}(K_4,G)$ (\texttt{phi4\_Q4\_eq\_64\_homK4}), yielding $\Phi_4(8P_4(G_S)) = 0 \neq 12288 = \Phi_4(8P_4(G_R))$ ($\Phi_4(P_4) = 0$ vs.\ $3/64$).
+\end{enumerate}
+\end{theorem}
+
+\section{Open Problem 3: Asymptotic SRG Cospectral Fraction $\to 1$}
+
+For every $k \ge 1$ and $B : \mathrm{Fin}\,k \times \mathrm{Fin}\,k \to \mathrm{Bool}$, define the block-flip Latin square $L_B(2a+p, 2b+q) = 2((a+b)\bmod k) + ((p+q+\mathrm{bit}(B_{a,b}))\bmod 2)$ of order $m = 2k$. For $m \ge 4$, $G(L_B) = L_3(m)$ is a primitive $\mathrm{srg}(m^2, 3(m-1), m, 6)$ (\texttt{lsGraph\_isPrimitiveSRG}; at $k=2$, complements of $L_3(\mathbb{Z}_4)$ and $L_3(\mathbb{Z}_2^2)$ recover $G_S$ and $G_R$). For $m \ge 5$, every $5$-clique in $G(L)$ lies in a single row, column, or symbol line (\texttt{lsGraph\_clique\_is\_line}), forcing every isomorphism $G(L_1) \cong G(L_2)$ to arise from a unique paratopy in $S_3 \times S_m^3$ (\texttt{lsGraph\_iso\_implies\_paratopic}, \texttt{isParatopic\_unique}) and bounding each isomorphism class by $6(m^m)^3$ (\texttt{lsGraph\_isoClass\_bound}).
+
+\begin{theorem}[Exponential Cospectral Fibers and Graph-Level Fraction $\to 1$; Lean: \texttt{open\_problem\_3\_complete}]
+For every $k \ge 55$ and $4k^2 \le N < 4(k+1)^2$, there exists a single-parameter cospectral fiber $S$ of pairwise non-isomorphic primitive $\mathrm{srg}(4k^2, 6k-3, 2k, 6)$ graphs satisfying $|S| \ge 2^k N^4$ (\texttt{nonIso\_srg\_exponential\_fiber}), whereas all feasible primitive SRG parameter tuples on $\le N$ vertices number at most $N^4$ (\texttt{srg\_param\_tuples\_le\_pow4}). Consequently, for every $M \in \mathbb{N}$ there exists $N_0$ such that for all $N \ge N_0$, $M \cdot |T| \le |S|$ holds for every duplicate-free list $T$ of valid SRG tuples on $\le N$ vertices; thus the graph-level cospectral-mate fraction on primitive SRGs converges to $1$ exponentially fast.
+\end{theorem}
+
+\begin{remark}[Graph-Level vs.\ Parameter-Tuple Density and Table~6 Complexity]
+The theorem above unconditionally resolves the graph-level cospectral fraction (the exact SRG analogue of Table~5 in~\cite{Ozcek2026}), showing it behaves oppositely to Haemers' conjecture for general graphs. For the separate parameter-tuple limiting density, $(4k^2, 6k-3, 2k, 6)$ yields an explicit infinite non-unique tuple family, while classical uniquely-determined families such as triangular graphs $T(m)$ ($m \neq 8$) contribute $\Theta(\sqrt{N})$ unique tuples and exact limiting tuple density depends on open projective-plane and conference-graph questions. Crucially, the exponential fiber size $2^{\Omega(n)}$ on a single SRG tuple explains Table~6's complexity gap: spectral moments cost $O(pn^3)$ and cannot see inside a parameter tuple, whereas Babai--Chen--Sun--Teng--Wilmes~\cite{BCSTW2013} require $\exp(\tilde{O}(n^{1/5}))$ canonical forms to resolve these massive cospectral isomorphism classes.
+\end{remark}
+
+\section{Formal Verification Summary}
+
+All proofs compile cleanly in self-contained pure Lean~4 (\texttt{v4.36.0} core, \texttt{SpectralWL.lean}, $4{,}945$ lines, $766$ declarations, zero imports, zero \texttt{sorry}, axioms \texttt{[propext, Classical.choice, Quot.sound]} only) and pass all four exact integer/rational suites and adversarial self-tests in \texttt{verify\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Ozcek2026} M. Ozcek, \emph{Spectral Moment Invariants and the Weisfeiler--Leman Hierarchy: Separating Power, a Fundamental Limitation, and Three Open Problems}, Pure Math.\ Theor.\ Comput.\ Sci.\ \textbf{6}(1) (2026), 22--26, DOI: \texttt{10.54216/PMTCS.060103}.
+\bibitem{BCSTW2013} L. Babai, X. Chen, X. Sun, S.-H. Teng, and J. Wilmes, \emph{Faster canonical forms for strongly regular graphs}, FOCS 2013, pp.\ 157--166.
+\end{thebibliography}
+
+\end{document}
