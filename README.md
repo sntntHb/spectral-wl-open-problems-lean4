@@ -1,5 +1,7 @@
 # Complete Resolution of All Three Open Problems on Spectral Moment Invariants, Laplacian Positional Encodings, and SRG Cospectral Fibers (`FORM-20993`)
 
+[![Verify Lean 4](https://github.com/sntntHb/spectral-wl-open-problems-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/spectral-wl-open-problems-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24710539.svg)](https://doi.org/10.5281/zenodo.24710539)
 [![Unsolved Science PR #3358](https://img.shields.io/badge/unsolved--science-PR%20%233358-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3358)
 
